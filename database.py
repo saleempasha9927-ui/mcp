@@ -2,8 +2,8 @@
 import sqlite3
 from pathlib import Path
 
-# Database always saves inside project folder
-DB_NAME = Path(__file__).parent / "expenses.db"
+# Temporary database on Vercel
+DB_NAME = Path("/tmp/expenses.db")
 
 
 def get_connection():
@@ -28,8 +28,6 @@ def create_table():
 
     conn.commit()
     conn.close()
-
-    print(f"Database ready: {DB_NAME}")
 
 
 create_table()

@@ -222,9 +222,10 @@ def budget_status() -> dict:
 
 
 # START SERVER
-if __name__ == "__main__":
-    mcp.run(
-        transport="http",
-        host="127.0.0.1",
-        port=8000
-    )
+# VERCEL DEPLOYMENT
+
+app = mcp.http_app(
+    path="/api/mcp",
+    stateless_http=True,
+    json_response=True
+)

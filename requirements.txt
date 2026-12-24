@@ -1,2 +1,4 @@
 
-fastmcp
+fastmcp>=4,<5
+pydantic
+uvicorn
